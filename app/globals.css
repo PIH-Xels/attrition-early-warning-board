@@ -1,0 +1,20 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html,body{background:#f3f5f9;color:#1b2438}
+body{font-family:var(--font-jakarta),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{transition-property:background-color,border-color,box-shadow,transform,opacity;transition-duration:.18s;transition-timing-function:ease}
+.card{background:#fff;border:1px solid #e3e8f1;border-radius:16px;box-shadow:0 1px 2px rgba(22,48,92,.05),0 4px 16px rgba(22,48,92,.05)}
+.skeleton{background:linear-gradient(90deg,#e9edf5 25%,#f4f6fb 50%,#e9edf5 75%);background-size:200% 100%;animation:sh 1.3s infinite;border-radius:10px}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes ring{from{stroke-dashoffset:var(--full)}to{stroke-dashoffset:var(--off)}}
+.ring-anim{animation:ring .9s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .25s ease-out both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+input,select,textarea{border:1px solid #d5dbe8;border-radius:10px;padding:8px 12px;font-size:14px;background:#fff;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2f5ea8;box-shadow:0 0 0 3px rgba(47,94,168,.15)}
+label{font-size:12px;color:#6b7794;font-weight:600;display:block;margin-bottom:4px}
+.btn{background:#16305c;color:#fff;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600}
+.btn:hover{background:#2f5ea8}.btn:disabled{opacity:.5}
+.btn2{background:#fff;border:1px solid #d5dbe8;color:#16305c;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.btn2:hover{background:#f3f5f9}
