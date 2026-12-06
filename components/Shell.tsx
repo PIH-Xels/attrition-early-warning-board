@@ -13,7 +13,14 @@ const TITLES: Record<string, [string, string]> = {
   "/update": ["Update inputs", "Add the latest signals. Every save recalculates instantly."],
 };
 
+const BARE = ["/connect", "/network", "/qr"];
 export default function Shell({ children }: { children: ReactNode }) {
+  const p = usePathname();
+  if (BARE.some(b => p === b || p.startsWith(b + "/"))) return <div className="min-h-screen">{children}</div>;
+  return <AppShell>{children}</AppShell>;
+}
+
+function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { view, setView, snap, visible, updated, ready } = useStore();
   const router = useRouter();
